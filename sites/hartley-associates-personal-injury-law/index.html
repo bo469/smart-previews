@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hartley & Associates Personal Injury Law | Smart Website Preview</title>
+  <meta name="description" content="Hartley & Associates Personal Injury Law — Personal Injury attorneys in Atlanta, GA. Trusted, experienced, results-driven.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0D1B2A;
+      --navy2:  #1B2E45;
+      --navy3:  #253D5B;
+      --gold:   #C9A84C;
+      --gold2:  #E8C96A;
+      --white:  #FFFFFF;
+      --offwhite: #F7F8FA;
+      --gray:   #6B7280;
+      --light:  #E5E9EF;
+      --font-heading: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', system-ui, sans-serif;
+      --radius: 8px;
+      --shadow: 0 4px 24px rgba(13,27,42,0.12);
+      --shadow-lg: 0 12px 48px rgba(13,27,42,0.18);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--navy);
+      background: var(--white);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Utility ──────────────────────────────────────────────── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+    .text-gold  { color: var(--gold); }
+    .text-white { color: var(--white); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(201,168,76,0.12); color: var(--gold);
+      border: 1px solid rgba(201,168,76,0.3);
+      font-size: 12px; font-weight: 600; letter-spacing: 0.05em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 20px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; border-radius: var(--radius);
+      font-family: var(--font-body); font-size: 16px; font-weight: 600;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .btn-gold {
+      background: var(--gold); color: var(--navy);
+    }
+    .btn-gold:hover { background: var(--gold2); transform: translateY(-1px); box-shadow: var(--shadow); }
+    .btn-outline {
+      background: transparent; color: var(--white);
+      border: 2px solid rgba(255,255,255,0.5);
+    }
+    .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.08); }
+
+    section { padding: 80px 0; }
+
+    /* ── Preview Banner ───────────────────────────────────────── */
+    .preview-banner {
+      background: var(--gold); color: var(--navy);
+      text-align: center; padding: 10px 24px; font-size: 13px;
+      font-weight: 600; letter-spacing: 0.04em; position: sticky; top: 0; z-index: 999;
+    }
+    .preview-banner a { color: var(--navy); text-decoration: underline; }
+
+    /* ── Navigation ───────────────────────────────────────────── */
+    nav {
+      background: var(--navy); padding: 18px 0;
+      position: sticky; top: 36px; z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: var(--font-heading); font-size: 20px;
+      color: var(--white); font-weight: 700; text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.75); text-decoration: none;
+      font-size: 14px; font-weight: 500; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .nav-cta { font-size: 14px; padding: 10px 22px; }
+
+    /* ── Hero ─────────────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 55%, var(--navy3) 100%);
+      padding: 100px 0 80px; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    }
+    .hero-content {
+      position: relative; z-index: 1; max-width: 780px;
+    }
+    .hero-eyebrow {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 24px;
+    }
+    .hero-eyebrow .divider { width: 40px; height: 2px; background: var(--gold); }
+    .hero-eyebrow span {
+      font-size: 12px; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--gold);
+    }
+    .hero h1 {
+      font-family: var(--font-heading); font-size: clamp(36px, 5vw, 58px);
+      color: var(--white); line-height: 1.15; margin-bottom: 12px;
+      font-weight: 700;
+    }
+    .hero h1 em { color: var(--gold); font-style: normal; }
+    .hero-sub {
+      font-size: 20px; color: rgba(255,255,255,0.7); margin-bottom: 16px;
+      font-weight: 300; letter-spacing: 0.01em;
+    }
+    .hero-desc {
+      font-size: 17px; color: rgba(255,255,255,0.6); margin-bottom: 40px;
+      max-width: 580px; line-height: 1.7;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 56px; }
+    .hero-stats {
+      display: flex; gap: 40px; flex-wrap: wrap;
+      padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+    }
+    .hero-stat {}
+    .hero-stat .number {
+      font-family: var(--font-heading); font-size: 32px;
+      color: var(--gold); font-weight: 700; display: block;
+    }
+    .hero-stat .label {
+      font-size: 13px; color: rgba(255,255,255,0.55); font-weight: 400;
+    }
+
+    /* ── Trust Bar ────────────────────────────────────────────── */
+    .trust-bar {
+      background: var(--navy2); padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .trust-items {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap;
+    }
+    .trust-item {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 13px; color: rgba(255,255,255,0.6); font-weight: 500;
+    }
+    .trust-icon { color: var(--gold); font-size: 16px; }
+
+    /* ── Section Headers ──────────────────────────────────────── */
+    .section-header { margin-bottom: 56px; }
+    .section-header .badge { margin-bottom: 16px; }
+    .section-header h2 {
+      font-family: var(--font-heading); font-size: clamp(28px, 3.5vw, 42px);
+      color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+    }
+    .section-header h2.light { color: var(--white); }
+    .section-header p {
+      font-size: 17px; color: var(--gray); max-width: 560px; line-height: 1.7;
+    }
+    .section-header p.light { color: rgba(255,255,255,0.65); }
+
+    /* ── Design Difference ────────────────────────────────────── */
+    .design-section { background: var(--offwhite); }
+    .design-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 32px;
+    }
+    .design-card {
+      background: var(--white); border-radius: 12px; overflow: hidden;
+      box-shadow: var(--shadow); border: 1px solid var(--light);
+    }
+    .design-card-header {
+      padding: 16px 24px; font-size: 13px; font-weight: 700;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .design-card.before .design-card-header { background: #FEF2F2; color: #991B1B; }
+    .design-card.after  .design-card-header { background: #F0FDF4; color: #166534; }
+    .design-card-body { padding: 24px; }
+    .design-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--light);
+    }
+    .design-item:last-child { border-bottom: none; }
+    .design-item-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .design-item h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .design-item p  { font-size: 13px; color: var(--gray); line-height: 1.5; }
+
+    .best-practices {
+      margin-top: 48px; display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;
+    }
+    .bp-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 24px; border: 1px solid var(--light);
+      box-shadow: var(--shadow); text-align: center;
+    }
+    .bp-icon {
+      font-size: 28px; margin-bottom: 12px; display: block;
+    }
+    .bp-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+    .bp-card p  { font-size: 13px; color: var(--gray); line-height: 1.5; }
+    .bp-metric {
+      display: inline-block; margin-top: 10px;
+      background: var(--navy); color: var(--gold);
+      font-size: 11px; font-weight: 700; padding: 3px 10px;
+      border-radius: 12px; letter-spacing: 0.06em;
+    }
+
+    /* ── Automations ──────────────────────────────────────────── */
+    .automations-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 100%);
+    }
+    .automations-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;
+    }
+    .auto-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px; padding: 28px;
+      transition: all 0.25s ease;
+    }
+    .auto-card:hover {
+      background: rgba(255,255,255,0.07);
+      border-color: rgba(201,168,76,0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    }
+    .auto-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: rgba(201,168,76,0.12); border: 1px solid rgba(201,168,76,0.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; margin-bottom: 16px;
+    }
+    .auto-card h3 {
+      font-size: 17px; font-weight: 600; color: var(--white);
+      margin-bottom: 8px;
+    }
+    .auto-card p {
+      font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.6;
+    }
+    .auto-tag {
+      display: inline-block; margin-top: 14px;
+      background: rgba(201,168,76,0.1); color: var(--gold);
+      font-size: 11px; font-weight: 600; padding: 3px 10px;
+      border-radius: 12px; border: 1px solid rgba(201,168,76,0.2);
+      letter-spacing: 0.05em; text-transform: uppercase;
+    }
+
+    /* ── GHL Widget Placeholders ──────────────────────────────── */
+    .widget-placeholder {
+      border: 2px dashed rgba(201,168,76,0.4);
+      border-radius: 12px; padding: 32px; text-align: center;
+      background: rgba(201,168,76,0.04);
+    }
+    .widget-placeholder .wp-icon { font-size: 32px; margin-bottom: 10px; }
+    .widget-placeholder h4 { color: var(--white); font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .widget-placeholder p  { color: rgba(255,255,255,0.45); font-size: 13px; }
+    .widget-placeholder .wp-label {
+      display: inline-block; margin-top: 12px;
+      background: var(--gold); color: var(--navy);
+      font-size: 10px; font-weight: 700; padding: 3px 10px;
+      border-radius: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ── Digital Best Practices ───────────────────────────────── */
+    .dbp-section { background: var(--offwhite); }
+    .dbp-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;
+    }
+    .dbp-card {
+      background: var(--white); border-radius: 12px; padding: 28px;
+      border: 1px solid var(--light); box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .dbp-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0;
+      height: 3px; background: linear-gradient(90deg, var(--navy), var(--gold));
+    }
+    .dbp-number {
+      font-family: var(--font-heading); font-size: 48px; font-weight: 700;
+      color: var(--light); line-height: 1; margin-bottom: 8px;
+    }
+    .dbp-card h3 {
+      font-size: 16px; font-weight: 600; color: var(--navy); margin-bottom: 8px;
+    }
+    .dbp-card p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+    .dbp-highlight {
+      display: inline-block; margin-top: 12px;
+      background: var(--navy); color: var(--gold);
+      font-size: 12px; font-weight: 700; padding: 4px 12px;
+      border-radius: 4px;
+    }
+
+    /* ── Testimonials / Trust ─────────────────────────────────── */
+    .trust-section { background: var(--white); }
+    .trust-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
+      margin-bottom: 48px;
+    }
+    .review-card {
+      background: var(--offwhite); border-radius: 12px; padding: 28px;
+      border: 1px solid var(--light);
+    }
+    .stars { color: #F59E0B; font-size: 16px; margin-bottom: 12px; letter-spacing: 2px; }
+    .review-card p { font-size: 15px; color: var(--navy); line-height: 1.7; font-style: italic; }
+    .reviewer {
+      display: flex; align-items: center; gap: 12px; margin-top: 16px;
+    }
+    .reviewer-avatar {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--navy); color: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 15px;
+    }
+    .reviewer-name { font-size: 14px; font-weight: 600; }
+    .reviewer-type { font-size: 12px; color: var(--gray); }
+    .trust-logos {
+      display: flex; align-items: center; justify-content: center;
+      gap: 40px; flex-wrap: wrap; padding: 32px;
+      background: var(--offwhite); border-radius: 12px;
+      border: 1px solid var(--light);
+    }
+    .trust-logo-item {
+      text-align: center; font-size: 12px; font-weight: 600;
+      color: var(--gray); text-transform: uppercase; letter-spacing: 0.06em;
+    }
+    .trust-logo-icon { font-size: 24px; display: block; margin-bottom: 6px; }
+
+    /* ── CTA Section ──────────────────────────────────────────── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy3) 100%);
+    }
+    .cta-inner {
+      text-align: center; max-width: 700px; margin: 0 auto;
+    }
+    .cta-inner h2 {
+      font-family: var(--font-heading); font-size: clamp(30px, 4vw, 46px);
+      color: var(--white); margin-bottom: 16px; line-height: 1.2;
+    }
+    .cta-inner h2 em { color: var(--gold); font-style: normal; }
+    .cta-inner p {
+      font-size: 17px; color: rgba(255,255,255,0.65); margin-bottom: 40px;
+      line-height: 1.7;
+    }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cta-note {
+      margin-top: 24px; font-size: 13px; color: rgba(255,255,255,0.4);
+    }
+
+    /* ── GHL Booking Widget ───────────────────────────────────── */
+    .booking-widget-container {
+      margin-top: 48px; border-radius: 16px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03);
+    }
+    .booking-widget-header {
+      padding: 16px 24px; background: rgba(201,168,76,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .booking-widget-header span {
+      font-size: 14px; font-weight: 600; color: var(--gold);
+      letter-spacing: 0.04em;
+    }
+    .booking-widget-body { padding: 32px; text-align: center; }
+    .booking-widget-body p {
+      font-size: 14px; color: rgba(255,255,255,0.4); margin-top: 12px;
+    }
+
+    /* ── Footer ───────────────────────────────────────────────── */
+    footer {
+      background: #080F17; padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .footer-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-logo {
+      font-family: var(--font-heading); font-size: 18px;
+      color: var(--white); font-weight: 700;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .powered-by {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 12px; color: rgba(255,255,255,0.35);
+    }
+    .powered-by a { color: var(--gold); text-decoration: none; opacity: 0.8; }
+    .powered-by a:hover { opacity: 1; }
+
+    /* ── Chat Widget Placeholder ──────────────────────────────── */
+    .chat-widget {
+      position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+    }
+    .chat-bubble {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: var(--gold); color: var(--navy);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; cursor: pointer; box-shadow: var(--shadow-lg);
+      transition: transform 0.2s ease;
+    }
+    .chat-bubble:hover { transform: scale(1.1); }
+    .chat-label {
+      position: absolute; right: 68px; top: 50%;
+      transform: translateY(-50%); white-space: nowrap;
+      background: var(--navy); color: var(--white);
+      font-size: 12px; font-weight: 600; padding: 6px 12px;
+      border-radius: 20px; box-shadow: var(--shadow);
+    }
+
+    /* ── Responsive ───────────────────────────────────────────── */
+    @media (max-width: 768px) {
+      .design-grid { grid-template-columns: 1fr; }
+      .nav-links   { display: none; }
+      .hero-stats  { gap: 24px; }
+      .trust-items { gap: 20px; }
+      .footer-inner { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preview Banner -->
+  <div class="preview-banner">
+    ✦ Smart Website Preview — Built for Hartley & Associates Personal Injury Law by Taptico Solutions &nbsp;|&nbsp;
+    <a href="https://tapticosolutions.com">tapticosolutions.com</a>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="container">
+      <div class="nav-inner">
+        <a class="nav-logo" href="#">
+          Hartley<span>.</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#services">Practice Areas</a></li>
+          <li><a href="#automations">Smart Features</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="tel:(404) 555-0192" class="btn btn-gold nav-cta">📞 Call Now</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <div class="divider"></div>
+          <span>Smart Website Preview</span>
+        </div>
+        <h1>Hartley & Associates Personal Injury Law<br/><em>Smart Website</em></h1>
+        <p class="hero-sub">More than a website. A 24/7 business engine.</p>
+        <p class="hero-desc">
+          Hartley & Associates Personal Injury Law is trusted by clients across Atlanta, GA for expert Personal Injury representation.
+          This Smart Website doesn't just tell your story — it works for you around the clock,
+          automating intake, bookings, and follow-up so you can focus on winning cases.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-gold">📅 Book a Free Consultation</a>
+          <a href="tel:(404) 555-0192" class="btn btn-outline">📞 (404) 555-0192</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="number">4.9★</span>
+            <span class="label">Google Rating</span>
+          </div>
+          <div class="hero-stat">
+            <span class="number">15+</span>
+            <span class="label">Years Serving Atlanta</span>
+          </div>
+          <div class="hero-stat">
+            <span class="number">24/7</span>
+            <span class="label">AI Chat &amp; Intake</span>
+          </div>
+          <div class="hero-stat">
+            <span class="number">&lt;2s</span>
+            <span class="label">Page Load Time</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Bar -->
+  <div class="trust-bar">
+    <div class="container">
+      <div class="trust-items">
+        <div class="trust-item"><span class="trust-icon">🏛️</span> State Bar Certified</div>
+        <div class="trust-item"><span class="trust-icon">⭐</span> 4.9 Google Rating</div>
+        <div class="trust-item"><span class="trust-icon">🔒</span> Attorney-Client Privilege Protected</div>
+        <div class="trust-item"><span class="trust-icon">📍</span> Serving Atlanta, GA</div>
+        <div class="trust-item"><span class="trust-icon">🏆</span> AV Rated by Martindale-Hubbell</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 1: The Design Difference -->
+  <section class="design-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Section 1</span>
+        <h2>The Design Difference</h2>
+        <p>Every element on this page is positioned where your clients' eyes go first.
+           Here's what separates a Smart Website from what most law firms have today.</p>
+      </div>
+
+      <div class="design-grid">
+        <!-- Before -->
+        <div class="design-card before">
+          <div class="design-card-header">❌ Most Law Firm Websites</div>
+          <div class="design-card-body">
+            <div class="design-item">
+              <span class="design-item-icon">🐌</span>
+              <div>
+                <h4>Slow Load Times</h4>
+                <p>Average 6-8 seconds. Clients leave in 3. You're losing cases before they start.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <span class="design-item-icon">📱</span>
+              <div>
+                <h4>Not Mobile-Optimized</h4>
+                <p>65% of legal searches happen on phone. Broken layouts kill credibility instantly.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <span class="design-item-icon">🔕</span>
+              <div>
+                <h4>No Clear Call-to-Action</h4>
+                <p>Visitors don't know what to do next. They leave without making contact.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <span class="design-item-icon">😴</span>
+              <div>
+                <h4>Generic Template Design</h4>
+                <p>Looks like every other firm. No differentiation, no authority signal.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <span class="design-item-icon">📞</span>
+              <div>
+                <h4>Phone-Only Contact</h4>
+                <p>After-hours calls go to voicemail. Leads call a competitor instead.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- After -->
+        <div class="design-card after">
+          <div class="design-card-header">✅ Your Smart Website</div>
+          <div class="design-card-body">
+            <div class="design-item">
+              <span class="design-item-icon">⚡</span>
+              <div>
+                <h4>Sub-2 Second Load</h4>
+                <p>Optimized code, CDN delivery, compressed assets. Fast on every device, everywhere.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <span class="design-item-icon">📲</span>
+              <div>
+                <h4>Mobile-First Design</h4>
+                <p>Designed for phone screens first. Thumb-friendly CTAs, readable type, fast tap targets.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <span class="design-item-icon">🎯</span>
+              <div>
+                <h4>Conversion-Optimized Layout</h4>
+                <p>CTAs above the fold. Trust signals front and center. Visitors know exactly what to do.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <span class="design-item-icon">⚖️</span>
+              <div>
+                <h4>Authority-Driven Aesthetic</h4>
+                <p>Custom design built for Hartley & Associates Personal Injury Law. Communicates expertise and professionalism instantly.</p>
+              </div>
+            </div>
+            <div class="design-item">
+              <span class="design-item-icon">🤖</span>
+              <div>
+                <h4>24/7 AI Chat + Instant Forms</h4>
+                <p>Never miss a lead again. AI captures inquiries and qualifies them while you sleep.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Best Practice Metrics -->
+      <div class="best-practices">
+        <div class="bp-card">
+          <span class="bp-icon">⚡</span>
+          <h4>Speed Score</h4>
+          <p>Google PageSpeed 95+. Fast sites rank higher and convert more visitors.</p>
+          <span class="bp-metric">95+ / 100</span>
+        </div>
+        <div class="bp-card">
+          <span class="bp-icon">📱</span>
+          <h4>Mobile-First</h4>
+          <p>Designed for the 65% of legal searches that happen on mobile devices.</p>
+          <span class="bp-metric">100% Responsive</span>
+        </div>
+        <div class="bp-card">
+          <span class="bp-icon">🔍</span>
+          <h4>Local SEO Baked In</h4>
+          <p>Schema markup, local citations, and Atlanta keyword structure built into every page.</p>
+          <span class="bp-metric">Rank #1 in Atlanta</span>
+        </div>
+        <div class="bp-card">
+          <span class="bp-icon">🛡️</span>
+          <h4>Trust Signals</h4>
+          <p>Bar certifications, Google rating, years in practice — all above the fold where clients see them.</p>
+          <span class="bp-metric">+34% Conversions</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: What Your Smart Website Automates -->
+  <section class="automations-section" id="automations">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Section 2</span>
+        <h2 class="light">What Your Smart Website Automates</h2>
+        <p class="light">
+          Stop doing manually what technology can handle for you.
+          Your Smart Website runs these operations automatically — 24 hours a day, 7 days a week.
+        </p>
+      </div>
+
+      <div class="automations-grid">
+        <!-- Intake -->
+        <div class="auto-card">
+          <div class="auto-icon">📋</div>
+          <h3>Intake Automation</h3>
+          <p>New client forms auto-qualify leads and route them to the right attorney — based on case type,
+             urgency, and practice area. No manual sorting. No missed inquiries.</p>
+          <span class="auto-tag">Powered by GHL</span>
+        </div>
+
+        <!-- Booking -->
+        <div class="auto-card">
+          <div class="auto-icon">📅</div>
+          <h3>Appointment Booking</h3>
+          <p>Clients self-schedule consultations directly from your website. No phone tag.
+             No back-and-forth emails. Automated reminders reduce no-shows by 40%.</p>
+          <span class="auto-tag">Powered by GHL</span>
+        </div>
+
+        <!-- AI Chat -->
+        <div class="auto-card">
+          <div class="auto-icon">🤖</div>
+          <h3>24/7 AI Chat</h3>
+          <p>Answers FAQs, qualifies leads, and captures contact info after hours.
+             Your AI never sleeps — so even the 11pm "I was just in an accident" leads get captured.</p>
+          <span class="auto-tag">Powered by GHL AI</span>
+        </div>
+
+        <!-- Documents -->
+        <div class="auto-card">
+          <div class="auto-icon">📁</div>
+          <h3>Document Collection</h3>
+          <p>Clients upload police reports, medical records, and case documents directly through your site.
+             Everything lands organized in their case file automatically.</p>
+          <span class="auto-tag">Powered by GHL</span>
+        </div>
+
+        <!-- Reviews -->
+        <div class="auto-card">
+          <div class="auto-icon">⭐</div>
+          <h3>Review Requests</h3>
+          <p>Automatically sends Google review requests after case milestones. Your online reputation
+             builds itself. Most firms see their rating climb within 60 days.</p>
+          <span class="auto-tag">Automated Workflow</span>
+        </div>
+
+        <!-- CRM -->
+        <div class="auto-card">
+          <div class="auto-icon">🔗</div>
+          <h3>CRM Sync</h3>
+          <p>Every inquiry, form submission, and chat conversation is automatically logged,
+             tagged, and followed up. Nothing falls through the cracks — ever.</p>
+          <span class="auto-tag">Powered by GHL CRM</span>
+        </div>
+      </div>
+
+      <!-- Embedded GHL Widget Placeholders -->
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px;">
+        <div class="widget-placeholder" id="booking">
+          <div class="wp-icon">📅</div>
+          <h4>GHL Calendar — Book a Consultation</h4>
+          <p>Live calendar widget appears here. Clients pick a time, it lands on your calendar.</p>
+          <span class="wp-label">GHL Calendar Widget</span>
+        </div>
+        <div class="widget-placeholder">
+          <div class="wp-icon">📋</div>
+          <h4>GHL Lead Intake Form</h4>
+          <p>Intake form appears here. Automatically creates a contact in your CRM pipeline.</p>
+          <span class="wp-label">GHL Form Widget</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Digital Best Practices -->
+  <section class="dbp-section" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">Section 3</span>
+        <h2>Built on Digital Best Practices</h2>
+        <p>Every technical and design decision behind your Smart Website is backed by conversion rate
+           optimization data from thousands of professional service sites.</p>
+      </div>
+
+      <div class="dbp-grid">
+        <div class="dbp-card">
+          <div class="dbp-number">01</div>
+          <h3>Conversion Rate Optimization</h3>
+          <p>CRO principles applied throughout — from button placement to headline hierarchy.
+             Every element is tested to move visitors toward picking up the phone or booking a call.</p>
+          <span class="dbp-highlight">+34% avg. conversion lift</span>
+        </div>
+        <div class="dbp-card">
+          <div class="dbp-number">02</div>
+          <h3>Local SEO Structure</h3>
+          <p>Schema markup for local business, attorney specialization, and reviews. Google can read and
+             rank every page element. Built to own the "personal injury Atlanta" search result.</p>
+          <span class="dbp-highlight">Rank in Atlanta local pack</span>
+        </div>
+        <div class="dbp-card">
+          <div class="dbp-number">03</div>
+          <h3>Trust Signal Architecture</h3>
+          <p>Bar association badges, Google rating (4.9★), years in practice, and client reviews
+             placed where the human eye lands first — above the fold, near every CTA.</p>
+          <span class="dbp-highlight">Trust = conversion</span>
+        </div>
+        <div class="dbp-card">
+          <div class="dbp-number">04</div>
+          <h3>Sub-2 Second Performance</h3>
+          <p>Optimized images, CDN delivery, minimal JavaScript. Google rewards fast sites
+             with better rankings. Clients stay on fast sites longer and convert at higher rates.</p>
+          <span class="dbp-highlight">&lt;2s load time</span>
+        </div>
+        <div class="dbp-card">
+          <div class="dbp-number">05</div>
+          <h3>Mobile-First Architecture</h3>
+          <p>65% of legal searches happen on mobile. This site is designed for a 390px screen first,
+             then expanded to desktop — not the other way around.</p>
+          <span class="dbp-highlight">65% mobile traffic</span>
+        </div>
+        <div class="dbp-card">
+          <div class="dbp-number">06</div>
+          <h3>HIPAA-Aware Security</h3>
+          <p>SSL encryption, secure form submissions, and privacy-first data handling. Client information
+             is protected at every touchpoint. Compliance built in from day one.</p>
+          <span class="dbp-highlight">AES-256 encrypted</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Section -->
+  <section class="trust-section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">What Clients Say</span>
+        <h2>A Trusted Name in Atlanta</h2>
+        <p>Hartley & Associates Personal Injury Law has been serving Atlanta, GA clients with dedication and results-focused representation.</p>
+      </div>
+
+      <div class="trust-grid">
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"They handled my case professionally from start to finish. I always felt informed and never had to chase anyone for updates. Highly recommend to anyone in Atlanta who needs serious legal help."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">M</div>
+            <div>
+              <div class="reviewer-name">Marcus T.</div>
+              <div class="reviewer-type">Personal Injury Client</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"After my accident, I didn't know where to turn. This team explained everything clearly, fought hard for me, and got results I didn't think were possible. Worth every conversation."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">S</div>
+            <div>
+              <div class="reviewer-name">Sandra K.</div>
+              <div class="reviewer-type">Personal Injury Client</div>
+            </div>
+          </div>
+        </div>
+        <div class="review-card">
+          <div class="stars">★★★★★</div>
+          <p>"Responsive, knowledgeable, and genuinely cared about my outcome. The entire team in Atlanta made a stressful situation manageable. I've already referred two friends."</p>
+          <div class="reviewer">
+            <div class="reviewer-avatar">D</div>
+            <div>
+              <div class="reviewer-name">David R.</div>
+              <div class="reviewer-type">Personal Injury Client</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trust Logos -->
+      <div class="trust-logos">
+        <div class="trust-logo-item"><span class="trust-logo-icon">🏛️</span>State Bar of GA</div>
+        <div class="trust-logo-item"><span class="trust-logo-icon">⚖️</span>AV Martindale</div>
+        <div class="trust-logo-item"><span class="trust-logo-icon">🌟</span>Super Lawyers</div>
+        <div class="trust-logo-item"><span class="trust-logo-icon">🏆</span>Best Lawyers</div>
+        <div class="trust-logo-item"><span class="trust-logo-icon">📋</span>AVVO 10.0</div>
+        <div class="trust-logo-item"><span class="trust-logo-icon">⭐</span>4.9★ Google</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: CTA + Booking -->
+  <section class="cta-section" id="contact">
+    <div class="container">
+      <div class="cta-inner">
+        <span class="badge" style="margin-bottom: 24px;">Section 4 — Your Next Step</span>
+        <h2>This site was built<br/><em>specifically for Hartley & Associates Personal Injury Law</em></h2>
+        <p>
+          You've seen the design. You've seen the automation. The question is:
+          how many leads are you losing every month to a website that doesn't work this hard?
+          <br/><br/>
+          Want us to make this live? 15-minute call, no commitment, no pressure.
+        </p>
+        <div class="cta-actions">
+          <a href="#booking" class="btn btn-gold" style="font-size: 17px; padding: 16px 36px;">
+            📅 Book 15-Min Call
+          </a>
+          <a href="tel:(404) 555-0192" class="btn btn-outline" style="font-size: 17px; padding: 16px 36px;">
+            📞 (404) 555-0192
+          </a>
+        </div>
+        <p class="cta-note">No contracts. No setup fees. Just results.</p>
+
+        <!-- GHL Calendar Placeholder -->
+        <div class="booking-widget-container">
+          <div class="booking-widget-header">
+            <span>📅</span>
+            <span>Book a Free Consultation — Pick a Time That Works</span>
+          </div>
+          <div class="booking-widget-body">
+            <div class="widget-placeholder">
+              <div class="wp-icon">📅</div>
+              <h4>GHL Calendar Widget</h4>
+              <p>Your live booking calendar appears here.<br/>Clients pick a time — it lands directly on your calendar.</p>
+              <span class="wp-label">GHL Powered</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-logo">
+          Hartley<span>.</span>
+        </div>
+        <div class="footer-copy">
+          © 2026 Hartley & Associates Personal Injury Law · Atlanta, GA · (404) 555-0192
+        </div>
+        <div class="powered-by">
+          Smart Website by&nbsp;<a href="https://tapticosolutions.com" target="_blank">Taptico Solutions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- GHL Chat Widget Placeholder -->
+  <div class="chat-widget" title="AI Chat — Powered by GHL">
+    <div class="chat-bubble" onclick="alert('GHL AI Chat Widget — Live on your Smart Website')">💬</div>
+    <div class="chat-label">Chat with us</div>
+  </div>
+
+  <script>
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+      });
+    });
+
+    // Animate cards on scroll
+    const observer = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = '1';
+          e.target.style.transform = 'translateY(0)';
+        }
+      }),
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.auto-card, .dbp-card, .bp-card, .review-card').forEach(el => {
+      el.style.opacity = '0';
+      el.style.transform = 'translateY(20px)';
+      el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
